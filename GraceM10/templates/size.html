@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pequeños Pasos, Gran Impacto</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <nav>
+      <div class="logo">
+        <img src="{{ url_for('static', filename='images/Pequeños Pasos.jpg') }}" alt="logo">
+      </div>
+
+      <ul class="menu">
+        <li>
+          <a href="/">
+            <img src="{{ url_for('static', filename='images/back.jpg') }}" alt="Volver">
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="mide">
+      <h1>MIDE TU CONSUMO</h1>
+    </div>
+
+    <main>
+      {% block content %}
+      <h2 class="main__title">Selecciona el tamaño de su hogar</h2>
+      <ul class="list">
+        <li class="list__item">
+          <a href="{{ url_for('light_page', size=1) }}">
+            <img class="item__img" src="{{ url_for('static', filename='images/home.svg') }}" alt="Hogar pequeño">
+            <span>Un hogar pequeño</span>
+          </a>
+        </li>
+        <li class="list__item">
+          <a href="{{ url_for('light_page', size=2) }}">
+            <img class="item__img" src="{{ url_for('static', filename='images/home.svg') }}" alt="Hogar mediano">
+            <span>Un hogar mediano</span>
+          </a>
+        </li>
+        <li class="list__item">
+          <a href="{{ url_for('light_page', size=3) }}">
+            <img class="item__img" src="{{ url_for('static', filename='images/home.svg') }}" alt="Hogar grande">
+            <span>Un hogar grande</span>
+          </a>
+        </li>
+      </ul>
+      {% endblock %}
+    </main>
+    <footer class="footer">
+      <p class="footer-nota">2025 Kodland | Grace Mantilla</p>
+    </footer>
+  </body>
+</html>
